@@ -1,0 +1,38 @@
+version: 2
+models:
+  - name: daily_revenue
+    description: "Daily revenue, units, orders, and unique customers per country."
+    columns:
+      - name: invoice_date
+        description: "The date of the transaction."
+        tests:
+          - not_null
+      - name: country 
+        description: "The country where the order was placed."
+        tests:
+          - not_null
+      - name: revenue
+        description: "The total revenue generated on that day in that country."
+        tests:
+          - not_null
+
+  - name: country_performance
+    description: "Performance metrics by country, including total revenue, units sold, and number of orders."
+    columns:
+      - name: country
+        description: "The country being analyzed."
+        tests:
+          - not_null
+          - unique
+      - name: total_revenue
+        description: "The total revenue generated in that country."
+        tests:
+          - not_null
+  - name: top_products
+    description: "Top products by total revenue, including their total sales and quantity sold."
+    columns:
+      - name: stock_code
+        description: "The unique code identifying the product."
+        tests:
+          - not_null
+          - unique

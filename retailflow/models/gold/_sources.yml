@@ -1,0 +1,13 @@
+version: 2
+
+sources:
+  - name: silver
+    catalog: retailflow
+    schema: silver  
+    tables:
+      - name: transactions
+      - name: customers
+      - name: products
+
+      
+              
